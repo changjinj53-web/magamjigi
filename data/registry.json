@@ -1,0 +1,14 @@
+{
+  "entries": {
+    "langchain_personal_agent_2026": {"status": "pending", "deadline": "2026-12-21", "title": "2026 LangChain Personal Agent Hackathon", "account": "changjinj53@gmail.com"},
+    "kotra_post_export": {"status": "pending", "deadline": "2026-12-13", "title": "Post 수출 1조 달러 청년 아이디어 공모전"},
+    "danjong_slogan": {"status": "pending", "deadline": "2026-12-17", "title": "제60회 단종문화제 슬로건 공모전"},
+    "bonsai_name_1004": {"status": "pending", "deadline": "2026-12-23", "title": "1004섬 분재정원 새 이름 공모"},
+    "kvic_ai_video": {"status": "pending", "deadline": "2026-12-29", "title": "한국벤처투자 대국민 AI 영상 공모전"},
+    "ai_bulssi": {"status": "pending", "deadline": "2026-12-20", "title": "전국민 AI 공모전 AI 불씨"},
+    "codegeist_2026": {"status": "submitted", "deadline": "2026-12-22", "title": "Codegeist 2026"},
+    "twilio_voice_ai": {"status": "submitted", "deadline": "2027-01-25", "title": "Twilio Voice AI Hackathon"},
+    "natl_pilot_ai": {"status": "submitted", "deadline": "2026-12-14", "title": "2026 국가시범도시 AI 아이디어 공모전"},
+    "korea_cook_recipe": {"status": "hold", "deadline": "2026-12-19", "title": "K-레시피 영상 공모전", "note": "사용자가 2026-12-11에 보류로 내림"}
+  }
+}

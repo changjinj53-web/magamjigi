@@ -1,0 +1,42 @@
+{
+  "name": "정창진",
+  "birth": "1993-01-19",
+  "regions": [
+    "대한민국"
+  ],
+  "interest_keywords": [
+    "AI",
+    "해커톤",
+    "네이밍",
+    "슬로건",
+    "명칭",
+    "새 이름",
+    "아이디어",
+    "영상",
+    "음악"
+  ],
+  "exclude_if_announcement_contains": [
+    "카드 등록이 필요",
+    "결제 카드 등록",
+    "참가비 10만원"
+  ],
+  "alert_window_days": 21,
+  "urgent_days": 3,
+  "quiet_hours": [
+    22,
+    23,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "max_actions_per_day": 3,
+  "preferences": {
+    "format": "체크리스트와 바로 보낼 수 있는 초안",
+    "language": "한국어",
+    "no_auto_submit": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "event_id": "evt-004",
+  "entry_id": "design_award_2027",
+  "kind": "new_listing",
+  "at": "2026-12-11T13:20:00",
+  "source": "award.example",
+  "gate": {
+    "action": "silence",
+    "reason": "duplicate_event",
+    "detail": {
+      "digest": "b1d3785bc75a2d04"
+    }
+  },
+  "decision": {
+    "speak": false,
+    "reason_code": "duplicate_event",
+    "headline": "",
+    "body_markdown": "",
+    "evidence_quotes": [],
+    "next_action": "none"
+  },
+  "llm_called": false,
+  "steps": []
+}

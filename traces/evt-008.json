@@ -1,0 +1,24 @@
+{
+  "event_id": "evt-008",
+  "entry_id": "seoul_design_2027",
+  "kind": "new_listing",
+  "at": "2026-12-11T23:30:00",
+  "source": "seoul.example",
+  "gate": {
+    "action": "silence",
+    "reason": "duplicate_event",
+    "detail": {
+      "digest": "210dd351b4c9da0a"
+    }
+  },
+  "decision": {
+    "speak": false,
+    "reason_code": "duplicate_event",
+    "headline": "",
+    "body_markdown": "",
+    "evidence_quotes": [],
+    "next_action": "none"
+  },
+  "llm_called": false,
+  "steps": []
+}
