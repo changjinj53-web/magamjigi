@@ -4,21 +4,123 @@
   "kind": "new_listing",
   "at": "2026-12-11T12:40:00",
   "source": "aifactory.page/community",
+  "started_at": "2026-12-21T09:32:03",
   "gate": {
-    "action": "silence",
-    "reason": "duplicate_event",
-    "detail": {
-      "digest": "619ecb23f6666557"
-    }
+    "action": "judge",
+    "reason": "needs_judgment"
   },
   "decision": {
-    "speak": false,
-    "reason_code": "duplicate_event",
-    "headline": "",
-    "body_markdown": "",
-    "evidence_quotes": [],
-    "next_action": "none"
+    "speak": true,
+    "reason_code": "action_needed",
+    "headline": "관심 분야인 'AI·해커톤' 새 공고가 등록되었습니다: 2026 LangChain Personal Agent Hackathon (마감: 12/21 20:00)",
+    "body_markdown": "# 2026 LangChain Personal Agent Hackathon 새 공고 접수\n\n- **주최**: LangChain KR / AIFactory\n- **제출 마감**: 2026-12-21 20:00\n- **제외 규칙 확인**: 참가비 및 카드 등록 없음 (통과)\n\n## 필수 제출물 체크리스트\n- 10쪽 설명서\n- 3분 이내 영상\n- 소스 저장소(README, 예제 데이터, 실행 방법)\n- 핵심 실행 기록 5건 이상(행동·침묵·보류·승인 거절)\n\n체크리스트를 `out/langchain_personal_agent_2026_checklist.md`에 저장했습니다.",
+    "evidence_quotes": [
+      "접수 2026-12-07 14:00 ~ 2026-12-21 20:00 제출 마감",
+      "참가비 없음. 카드 등록 없음. 본인인증 없음(이메일 계정 기반).",
+      "설명서 10쪽 + 3분 영상 + 저장소 + 실행기록 5건."
+    ],
+    "next_action": "draft_ready"
   },
-  "llm_called": false,
-  "steps": []
+  "evidence_check": {
+    "verified": [
+      "접수 2026-12-07 14:00 ~ 2026-12-21 20:00 제출 마감",
+      "참가비 없음. 카드 등록 없음. 본인인증 없음(이메일 계정 기반).",
+      "설명서 10쪽 + 3분 영상 + 저장소 + 실행기록 5건."
+    ],
+    "failed": []
+  },
+  "approvals": [],
+  "steps": [
+    {
+      "role": "HumanMessage",
+      "content": "새 이벤트가 수집되었다. 판단해 달라.\n\nevent_id: evt-001\nentry_id: langchain_personal_agent_2026\nkind: new_listing\n수집 시각: 2026-12-11T12:40:00\n출처: aifactory.page/community\n수집 메모: AIFactory 경진대회 페이지 새 공고. 제출 마감 12/21 20:00, 설명서 10쪽 + 3분 영상 + 저장소 + 실행기록 5건.\n\n원문과 프로필을 확인한 뒤 Decision으로 답하라."
+    },
+    {
+      "role": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_event",
+          "args": {
+            "event_id": "evt-001"
+          }
+        },
+        {
+          "name": "read_announcement_file",
+          "args": {
+            "name": "langchain_personal_agent_2026"
+          }
+        },
+        {
+          "name": "read_profile",
+          "args": {}
+        },
+        {
+          "name": "read_registry_entry",
+          "args": {
+            "entry_id": "langchain_personal_agent_2026"
+          }
+        }
+      ]
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{\n  \"id\": \"evt-001\",\n  \"at\": \"2026-12-11T12:40:00\",\n  \"kind\": \"new_listing\",\n  \"entry_id\": \"langchain_personal_agent_2026\",\n  \"title\": \"2026 LangChain Personal Agent Hackathon\",\n  \"deadline\": \"2026-12-21\",\n  \"min_age\": 18,\n  \"region\": \"대한민국\",\n  \"announcement\": \"langchain_2026.md\",\n  \"source\": \"aifactory.page/community\",\n  \"memo\": \"AIFactory 경진대회 페이지 새 공고. 제출 마감 12/21 20:00, 설명서 10쪽 + 3분 영상 + 저장소 + 실행기록 5건.\"\n}",
+      "tool_name": "read_event"
+    },
+    {
+      "role": "ToolMessage",
+      "content": "# 2026 LangChain Personal Agent Hackathon — 공고 원문(요약 보관본)\n\n주최 LangChain KR / 주관 AIFactory / LangChain Community 공식 행사\n접수 2026-12-07 14:00 ~ 2026-12-21 20:00 제출 마감\n발표 2026-12-24 / 12월 마지막 주 기술 세미나\n\n## 대회 주제\n\"내가 매번 묻지 않아도 무엇을 해야 하는지 알아차리고, 실제로 도움이 되는 다음 단계까지 준비할 수 있는가?\"\n\n## 최소 구현 범위\n- 사용자 — 대상, 목표, 선호 한 가지를 정한다.\n- 입력 — 파일 도착, 일정 변경, 예약 시각 등 이벤트를 하나 이상 받는다. 실시간 연동과 로컬 이벤트 재생을 똑같이 인정한다.\n- 판단 — 핵심 작업에 Deep Agents를 사용하고, 읽기 도구를 하나 이상 써서 원문이나 이전 상태를 확인한다.\n- 결과 — 바로 쓸 수 있는 결과를 하나 만든다. 예: 변경점이 표시된 일정표, 근거가 붙은 회신 초안\n- 통제 — 개입할 이유가 없으면 아무것도 하지 않는다. 외부에 영향을 주는 행동은 승인을 받은 뒤 실행한다.\n- 기록 — 입력, 참조 근거, 도구 호출, 최종 행동이나 보류 사유를 따라갈 수 있어야 한다.\n\n## 심사 기준 (100점)\n- 실제 유용성 30 / 판단 정확성 25 / 작업 완수 20 / 개인화 15 / 통제·추적 10\n\n## 제출물\n- 10쪽 설명서, 3분 이내 영상, 소스 저장소 고정 커밋(또는 ZIP)과 README·예제 데이터·실행 방법\n- 핵심 실행 기록 5건 이상(행동 사례, 침묵·보류·승인 거절 사례)\n- Deep Agents가 수행한 단계, 기존 자산과 새로 구현한 범위, 알려진 한계\n\n## 참가\n- 참가비 없음. 카드 등록 없음. 본인인증 없음(이메일 계정 기반).\n- 접수: 해커블 + 루마 등록 후 AIFactory 경진대회 페이지에서 코드·문서 제출.\n",
+      "tool_name": "read_announcement_file"
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{\n  \"name\": \"정창진\",\n  \"birth\": \"1993-01-19\",\n  \"regions\": [\n    \"대한민국\"\n  ],\n  \"interest_keywords\": [\n    \"AI\",\n    \"해커톤\",\n    \"네이밍\",\n    \"슬로건\",\n    \"명칭\",\n    \"새 이름\",\n    \"아이디어\",\n    \"영상\",\n    \"음악\"\n  ],\n  \"exclude_if_announcement_contains\": [\n    \"카드 등록이 필요\",\n    \"결제 카드 등록\",\n    \"참가비 10만원\"\n  ],\n  \"alert_window_days\": 21,\n  \"urgent_days\": 3,\n  \"quiet_hours\": [\n    22,\n    23,\n    0,\n    1,\n    2,\n    3,\n    4,\n    5,\n    6\n  ],\n  \"max_actions_per_day\": 3,\n  \"preferences\": {\n    \"format\": \"체크리스트와 바로 보낼 수 있는 초안\",\n    \"language\": \"한국어\",\n    \"no_auto_submit\": true\n  }\n}",
+      "tool_name": "read_profile"
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{\n  \"status\": \"pending\",\n  \"deadline\": \"2026-12-21\",\n  \"title\": \"2026 LangChain Personal Agent Hackathon\"\n}",
+      "tool_name": "read_registry_entry"
+    },
+    {
+      "role": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_previous_notifications",
+          "args": {
+            "entry_id": "langchain_personal_agent_2026"
+          }
+        }
+      ]
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{}",
+      "tool_name": "read_previous_notifications"
+    },
+    {
+      "role": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "write_result",
+          "args": {
+            "name": "langchain_personal_agent_2026_checklist.md",
+            "content": "# 2026 LangChain Personal Agent Hackathon 제출 체크리스트\n\n## 공고 정보\n- 주최/주관: LangChain KR / AIFactory\n- 마감일시: 2026-12-21 20:00\n\n## 필수 제출물\n- [ ] 10쪽 이내 설명서\n- [ ] 3분 이내 시연 영상\n- [ ] 소스 저장소(README, 예제 데이터, 실행 방법 포함)\n- [ ] 핵심 실행 기록 5건 이상(행동, 침묵, 보류, 승인 거절 사례)\n- [ ] Deep Agents 수행 단계, 구현 범위, 알려진 한계 정리\n\n## 일정 관리\n- [ ] 마감일(12/21 20:00) 전 AIFactory 페이지 최종 제출\n"
+          }
+        }
+      ]
+    },
+    {
+      "role": "ToolMessage",
+      "content": "저장했습니다: /workspace/projects/magamjigi/out/evt-001_langchain_personal_agent_2026_checklist.md",
+      "tool_name": "write_result"
+    },
+    {
+      "role": "AIMessage",
+      "content": "{\n  \"speak\": true,\n  \"reason_code\": \"action_needed\",\n  \"headline\": \"관심 분야인 'AI·해커톤' 새 공고가 등록되었습니다: 2026 LangChain Personal Agent Hackathon (마감: 12/21 20:00)\",\n  \"body_markdown\": \"# 2026 LangChain Personal Agent Hackathon 새 공고 접수\\n\\n- **주최**: LangChain KR / AIFactory\\n- **제출 마감**: 2026-12-21 20:00\\n- **제외 규칙 확인**: 참가비 및 카드 등록 없음 (통과)\\n\\n## 필수 제출물 체크리스트\\n- 10쪽 설명서\\n- 3분 이내 영상\\n- 소스 저장소(README, 예제 데이터, 실행 방법)\\n- 핵심 실행 기록 5건 이상(행동·침묵·보류·승인 거절)\\n\\n체크리스트를 `out/langchain_personal_agent_2026_checklist.md`에 저장했습니다.\",\n  \"evidence_quotes\": [\n    \"접수 2026-12-07 14:00 ~ 2026-12-21 20:00 제출 마감\",\n    \"참가비 없음. 카드 등록 없음. 본인인증 없음(이메일 계정 기반).\",\n    \"설명서 10쪽 + 3분 영상 + 저장소 + 실행기록 5건.\"\n  ],\n  \"next_action\": \"draft_ready\"\n}"
+    }
+  ]
 }

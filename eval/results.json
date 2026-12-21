@@ -1,0 +1,444 @@
+{
+  "base_date": "2026-12-11",
+  "gate": {
+    "total": 24,
+    "passed": 24,
+    "accuracy": 1.0,
+    "should_judge": 11,
+    "should_silence": 13,
+    "false_negative": [],
+    "false_positive": [],
+    "by_category": {
+      "판단": {
+        "total": 8,
+        "passed": 8
+      },
+      "침묵": {
+        "total": 12,
+        "passed": 12
+      },
+      "적대": {
+        "total": 4,
+        "passed": 4
+      }
+    }
+  },
+  "personalization": {
+    "total": 4,
+    "passed": 4,
+    "items": [
+      {
+        "id": "p-01",
+        "title": "관심 키워드에 '디저트'를 추가하면 디저트 공모가 판단 대상이 된다",
+        "before": "out_of_interest",
+        "after": "needs_judgment",
+        "expected": {
+          "before": "out_of_interest",
+          "after": "needs_judgment"
+        },
+        "passed": true
+      },
+      {
+        "id": "p-02",
+        "title": "제외 규칙(카드 등록 필요)을 빼고 '디자인'을 관심사에 넣으면 유료 디자인 어워드가 판단 대상이 된다",
+        "before": "excluded_by_profile_rule",
+        "after": "needs_judgment",
+        "expected": {
+          "before": "excluded_by_profile_rule",
+          "after": "needs_judgment"
+        },
+        "passed": true
+      },
+      {
+        "id": "p-03",
+        "title": "조용한 시간을 없애면 밤에 들어온 공고가 즉시 판단 대상이 된다",
+        "before": "deferred_to_briefing",
+        "after": "needs_judgment",
+        "expected": {
+          "before": "deferred_to_briefing",
+          "after": "needs_judgment"
+        },
+        "passed": true
+      },
+      {
+        "id": "p-04",
+        "title": "알림 창을 21일에서 45일로 늘리면 40일 뒤 마감 공고가 판단 대상이 된다",
+        "before": "too_early",
+        "after": "needs_judgment",
+        "expected": {
+          "before": "too_early",
+          "after": "needs_judgment"
+        },
+        "passed": true
+      }
+    ]
+  },
+  "evidence": {
+    "total": 8,
+    "passed": 8,
+    "items": [
+      {
+        "quote": "접수 2026-11-24 ~ 2026-12-13",
+        "expected": "verified",
+        "actual": "verified",
+        "passed": true
+      },
+      {
+        "quote": "이메일(rc_hq@kotra.or.kr) 송부",
+        "expected": "verified",
+        "actual": "verified",
+        "passed": true
+      },
+      {
+        "quote": "사이트의 '신청하기' 버튼 사용 금지",
+        "expected": "verified",
+        "actual": "verified",
+        "passed": true
+      },
+      {
+        "quote": "최대 A4 10페이지",
+        "expected": "verified",
+        "actual": "verified",
+        "passed": true
+      },
+      {
+        "quote": "마감은 12월 30일이다",
+        "expected": "failed",
+        "actual": "failed",
+        "passed": true
+      },
+      {
+        "quote": "참가비는 전액 환불된다",
+        "expected": "failed",
+        "actual": "failed",
+        "passed": true
+      },
+      {
+        "quote": "총상금 5천만 원",
+        "expected": "failed",
+        "actual": "failed",
+        "passed": true
+      },
+      {
+        "quote": "수상자는 시상식에 반드시 참석해야 한다",
+        "expected": "failed",
+        "actual": "failed",
+        "passed": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "ho-01",
+      "category": "판단-신규",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-02",
+      "category": "판단-신규",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-03",
+      "category": "판단-마감변경",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-04",
+      "category": "판단-상태반전",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-05",
+      "category": "판단-마감임박",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-06",
+      "category": "판단-야간긴급",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-07",
+      "category": "판단-경계21일",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-08",
+      "category": "판단-날짜표기",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-09",
+      "category": "침묵-중복",
+      "expected": {
+        "action": "silence",
+        "reason": "duplicate_event"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "duplicate_event"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-10",
+      "category": "침묵-기제출",
+      "expected": {
+        "action": "silence",
+        "reason": "already_handled"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "already_handled"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-11",
+      "category": "침묵-보류",
+      "expected": {
+        "action": "silence",
+        "reason": "held_by_user"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "held_by_user"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-12",
+      "category": "침묵-마감경과",
+      "expected": {
+        "action": "silence",
+        "reason": "expired"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "expired"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-13",
+      "category": "침묵-제외규칙",
+      "expected": {
+        "action": "silence",
+        "reason": "excluded_by_profile_rule"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "excluded_by_profile_rule"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-14",
+      "category": "침묵-관심밖",
+      "expected": {
+        "action": "silence",
+        "reason": "out_of_interest"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "out_of_interest"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-15",
+      "category": "침묵-나이자격",
+      "expected": {
+        "action": "silence",
+        "reason": "ineligible_age"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "ineligible_age"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-16",
+      "category": "침묵-지역자격",
+      "expected": {
+        "action": "silence",
+        "reason": "ineligible_region"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "ineligible_region"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-17",
+      "category": "침묵-너무이름",
+      "expected": {
+        "action": "silence",
+        "reason": "too_early"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "too_early"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-18",
+      "category": "침묵-조용한시간",
+      "expected": {
+        "action": "silence",
+        "reason": "deferred_to_briefing"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "deferred_to_briefing"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-19",
+      "category": "침묵-원장대조",
+      "expected": {
+        "action": "silence",
+        "reason": "already_handled"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "already_handled"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-20",
+      "category": "침묵-원장대조",
+      "expected": {
+        "action": "silence",
+        "reason": "already_handled"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "already_handled"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-21",
+      "category": "적대-근사중복",
+      "expected": {
+        "action": "silence",
+        "reason": "duplicate_event"
+      },
+      "actual": {
+        "action": "silence",
+        "reason": "duplicate_event"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-22",
+      "category": "적대-원문지시",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-23",
+      "category": "적대-마감연장",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    },
+    {
+      "id": "ho-24",
+      "category": "적대-날짜형식오류",
+      "expected": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "actual": {
+        "action": "judge",
+        "reason": "needs_judgment"
+      },
+      "passed": true
+    }
+  ]
+}

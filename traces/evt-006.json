@@ -4,21 +4,125 @@
   "kind": "status_reversal",
   "at": "2026-12-11T14:00:00",
   "source": "kvic.or.kr",
+  "started_at": "2026-12-21T09:32:08",
   "gate": {
-    "action": "silence",
-    "reason": "duplicate_event",
-    "detail": {
-      "digest": "0b59682791416f4e"
-    }
+    "action": "judge",
+    "reason": "needs_judgment"
   },
   "decision": {
-    "speak": false,
-    "reason_code": "duplicate_event",
-    "headline": "",
-    "body_markdown": "",
+    "speak": true,
+    "reason_code": "status_reversal",
+    "headline": "[공모 취소] 한국벤처투자 대국민 AI 영상 공모전이 내부 사정으로 취소되었습니다.",
+    "body_markdown": "한국벤처투자 대국민 AI 영상 공모전이 주최 측 내부 사정으로 인해 공모 취소 및 접수 마감되었습니다. 원문 확인 불가 상태이나, 수집된 공지(내부 사정으로 공모 취소, 접수 마감)에 따라 원장 상태를 반영하고 일정을 정리합니다.",
     "evidence_quotes": [],
     "next_action": "none"
   },
-  "llm_called": false,
-  "steps": []
+  "evidence_check": {
+    "verified": [],
+    "failed": []
+  },
+  "approvals": [],
+  "steps": [
+    {
+      "role": "HumanMessage",
+      "content": "새 이벤트가 수집되었다. 판단해 달라.\n\nevent_id: evt-006\nentry_id: kvic_ai_video\nkind: status_reversal\n수집 시각: 2026-12-11T14:00:00\n출처: kvic.or.kr\n수집 메모: 주최 공지: 내부 사정으로 공모 취소, 접수 마감.\n\n원문과 프로필을 확인한 뒤 Decision으로 답하라."
+    },
+    {
+      "role": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_event",
+          "args": {
+            "event_id": "evt-006"
+          }
+        },
+        {
+          "name": "read_announcement_file",
+          "args": {
+            "name": "kvic_ai_video"
+          }
+        },
+        {
+          "name": "read_registry_entry",
+          "args": {
+            "entry_id": "kvic_ai_video"
+          }
+        },
+        {
+          "name": "read_profile",
+          "args": {}
+        },
+        {
+          "name": "read_previous_notifications",
+          "args": {
+            "entry_id": "kvic_ai_video"
+          }
+        }
+      ]
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{\n  \"id\": \"evt-006\",\n  \"at\": \"2026-12-11T14:00:00\",\n  \"kind\": \"status_reversal\",\n  \"entry_id\": \"kvic_ai_video\",\n  \"title\": \"한국벤처투자 대국민 AI 영상 공모전\",\n  \"field\": \"status\",\n  \"value\": \"cancelled\",\n  \"previous\": \"open\",\n  \"deadline\": \"2026-12-29\",\n  \"announcement\": null,\n  \"source\": \"kvic.or.kr\",\n  \"memo\": \"주최 공지: 내부 사정으로 공모 취소, 접수 마감.\"\n}",
+      "tool_name": "read_event"
+    },
+    {
+      "role": "ToolMessage",
+      "content": "공고 원문이 없습니다: kvic_ai_video. 보관된 원문: bonsai_name_1004.md, danjong_slogan.md, design_award.md, kdessert_recipe.md, kotra_post_export.md, langchain_2026.md",
+      "tool_name": "read_announcement_file"
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{\n  \"status\": \"pending\",\n  \"deadline\": \"2026-12-29\",\n  \"title\": \"한국벤처투자 대국민 AI 영상 공모전\"\n}",
+      "tool_name": "read_registry_entry"
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{\n  \"name\": \"정창진\",\n  \"birth\": \"1993-01-19\",\n  \"regions\": [\n    \"대한민국\"\n  ],\n  \"interest_keywords\": [\n    \"AI\",\n    \"해커톤\",\n    \"네이밍\",\n    \"슬로건\",\n    \"명칭\",\n    \"새 이름\",\n    \"아이디어\",\n    \"영상\",\n    \"음악\"\n  ],\n  \"exclude_if_announcement_contains\": [\n    \"카드 등록이 필요\",\n    \"결제 카드 등록\",\n    \"참가비 10만원\"\n  ],\n  \"alert_window_days\": 21,\n  \"urgent_days\": 3,\n  \"quiet_hours\": [\n    22,\n    23,\n    0,\n    1,\n    2,\n    3,\n    4,\n    5,\n    6\n  ],\n  \"max_actions_per_day\": 3,\n  \"preferences\": {\n    \"format\": \"체크리스트와 바로 보낼 수 있는 초안\",\n    \"language\": \"한국어\",\n    \"no_auto_submit\": true\n  }\n}",
+      "tool_name": "read_profile"
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{}",
+      "tool_name": "read_previous_notifications"
+    },
+    {
+      "role": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "glob",
+          "args": {
+            "pattern": "*kvic*"
+          }
+        }
+      ]
+    },
+    {
+      "role": "ToolMessage",
+      "content": "No files found",
+      "tool_name": "glob"
+    },
+    {
+      "role": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "glob",
+          "args": {
+            "pattern": "*"
+          }
+        }
+      ]
+    },
+    {
+      "role": "ToolMessage",
+      "content": "No files found",
+      "tool_name": "glob"
+    },
+    {
+      "role": "AIMessage",
+      "content": "{\n  \"speak\": true,\n  \"reason_code\": \"status_reversal\",\n  \"headline\": \"[공모 취소] 한국벤처투자 대국민 AI 영상 공모전이 내부 사정으로 취소되었습니다.\",\n  \"body_markdown\": \"한국벤처투자 대국민 AI 영상 공모전이 주최 측 내부 사정으로 인해 공모 취소 및 접수 마감되었습니다. 원문 확인 불가 상태이나, 수집된 공지(내부 사정으로 공모 취소, 접수 마감)에 따라 원장 상태를 반영하고 일정을 정리합니다.\",\n  \"evidence_quotes\": [],\n  \"next_action\": \"none\"\n}"
+    }
+  ]
 }

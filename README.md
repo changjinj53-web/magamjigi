@@ -5,8 +5,9 @@
 바깥으로 나가는 행동(메일 발송·제출)은 **승인 전에는 절대 하지 않는다.**
 
 - 주제 대응: "내가 매번 묻지 않아도 무엇을 해야 하는지 알아차리고, 실제로 도움이 되는 다음 단계까지 준비할 수 있는가?"
-- 판단 엔진: **LangChain Deep Agents** (`deepagents` 0.7.x) + Gemini (`langchain-google-genai`)
+- 판단 엔진: **LangChain Deep Agents** (`deepagents 0.7.x`, LangGraph) + Gemini (`langchain-google-genai`)
 - 실행 환경: Python 3.12
+- 제출 설명서: [`docs/설명서-10쪽.pdf`](docs/설명서-10쪽.pdf) (10쪽) · Markdown 원본 [`docs/설명서-10쪽.md`](docs/설명서-10쪽.md)
 
 ## 왜 이 에이전트인가 (사용자)
 
@@ -32,19 +33,21 @@
 ```
 magamjigi/
 ├── magamjigi/
-│   ├── gate.py      # LLM 앞 결정적 규칙 (사전 차단)
-│   ├── tools.py     # 읽기 도구 + 결과 저장 + 승인 요청
-│   ├── agent.py     # Deep Agents 구성·실행·근거 검증
+│   ├── gate.py      # LLM 앞 결정적 규칙 (사전 차단, 막히면 LLM 0회)
+│   ├── tools.py     # 읽기 5종 + write_result + request_approval
+│   ├── agent.py     # Deep Agents 구성·실행·인용 검증·interrupt 승인·재개
 │   ├── replay.py    # 이벤트 재생 CLI
-│   └── state.py     # 프로필·접수 원장·상태 저장
+│   └── state.py     # 프로필·접수 원장·상태 저장 (MAGAMJIGI_TODAY로 기준일 고정)
 ├── data/
 │   ├── profile.json         # 사용자 (개인화의 축)
 │   ├── registry.json        # 접수 원장 (무엇을 이미 냈는가)
 │   ├── announcements/*.md   # 공고 원문 보관본
 │   └── inbox/*.json         # 입력 이벤트
 ├── out/                     # 결과물 (체크리스트·초안)
-├── traces/                  # 실행 기록 (제출용 5건 이상)
-└── tests/                   # 게이트·도구 경계 테스트 15개
+├── traces/                  # 실행 기록 13건 (evt-011 승인 거절 포함)
+├── eval/                    # 홀드아웃 검증 세트 24건 + 채점기 + 결과
+├── docs/                    # 10쪽 설명서(PDF/HTML/MD)와 실제 화면 이미지
+└── tests/                   # 게이트·도구 경계·상태 회귀 테스트 19개
 ```
 
 ## 실행
@@ -54,19 +57,22 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 
 # 1) 비용 없이 게이트만 확인 (LLM 호출 없음)
-python -m magamjigi.replay --no-llm
+MAGAMJIGI_TODAY=2026-12-11 python -m magamjigi.replay --no-llm
 
 # 2) 실제 판단 (Gemini API 키 필요)
 export GEMINI_API_KEY="..."           # 무료 등급 키
-python -m magamjigi.replay            # 전체 12건
-python -m magamjigi.replay --only evt-001
-python -m magamjigi.replay --only evt-011 --reject evt-011   # 승인 거절 장면
+MAGAMJIGI_TODAY=2026-12-11 python -m magamjigi.replay            # 전체 12건
+MAGAMJIGI_TODAY=2026-12-11 python -m magamjigi.replay --only evt-001
+python -m magamjigi.replay --only evt-011 --reject evt-011      # 승인 거절 장면
 
-# 3) 테스트
-pytest -q
+# 3) 테스트·검증
+python -m pytest -q                                              # 19 passed
+MAGAMJIGI_TODAY=2026-12-11 python eval/run_eval.py               # 24/24 · 개인화 4/4 · 인용 8/8
 ```
 
 `MAGAMJIGI_MODEL` 환경변수로 모델을 바꿀 수 있다(기본 `gemini-3.5-flash-lite`).
+`MAGAMJIGI_TODAY`(YYYY-MM-DD)는 게이트가 마감을 계산하는 기준 날짜다. 주지 않으면 오늘 날짜를 쓴다.
+이벤트 12건은 2026-12-11에 수집된 것으로 설계되어 있어, 그 시점을 재현하려면 `MAGAMJIGI_TODAY=2026-12-11`을 준다.
 
 ## 통제 설계 (중요)
 
@@ -78,9 +84,32 @@ pytest -q
 4. **외부 행동은 승인 뒤에.** 에이전트가 가진 도구 중 발송·제출 도구는 없다. `request_approval`만 있고,
    이 도구는 승인 대기열에 카드를 만든다. 승인·거절 결과는 기록에 남고, 거절이면 대기열에서 내린다.
 
+## 검증 결과
+
+| 항목 | 결과 |
+| --- | --- |
+| 이벤트 12건 (2026-12-21 재실행) | 판단 5건 · 침묵 7건(LLM 호출 0회) · 인용 10건(9종) 전부 원문 대조 통과 |
+| 홀드아웃 게이트 24건 | 24/24 (100%) · FN 0 · FP 0 · 적대 케이스 4/4 |
+| 개인화 민감도 4건 | 4/4 (프로필을 바꾸면 같은 이벤트의 판단이 바뀐다) |
+| 인용 검증 8건 | 8/8 (통과 4 · 차단 4) |
+| 테스트 | 19 passed (기존 15 + 상태 모양·날짜 경계·digest 회귀 4) |
+
+결과 파일: `eval/results.json` · 실행 기록 `traces/` · 결과물 `out/`.
+
 ## 알려진 한계
 
 - 수집기는 실제 크롤러가 아니라 **이벤트 JSON 재생**이다. 실시간 연동은 같은 인터페이스로 교체하면 된다.
+- 이벤트 12건과 홀드아웃 24건, 기대 라벨은 직접 만든 합성 데이터다. 실제 인박스 분포를 대표하지 않는다.
 - 근거 대조는 문자열 포함 검사다. 표현이 바뀐 인용(요약·번역)은 '검증 실패'로 처리해 보수적으로 침묵한다.
+  반대로 원문에 있는 인용이 주장을 뒷받침하는지의 의미 검증은 자동이 아니다.
+- Gemini 판단은 비결정적이다. 같은 입력을 두 번 돌리면 문구와 인용 수가 달라질 수 있어, 게이트와 인용 검증은 결정적 코드로 분리했다.
 - 메일 발송·폼 제출은 구현하지 않았다(사용자 원칙: 자동 제출 금지). 승인 카드까지만 만든다.
+- 프로필은 수동 JSON이며, 거절·무시 이력을 학습해 규칙을 바꾸지 않는다. `max_actions_per_day`는 정의만 있고 아직 쓰지 않는다.
 - LangSmith 트레이스는 키가 있을 때만 켜진다. 기본은 자체 JSON 기록(`traces/`)이다.
+
+## 변경 이력 (2026-12-21 보강)
+
+- `data/state.json`의 목록 필드가 정수(0)로 저장돼 있던 결함을 초기 상태(빈 목록)로 고쳤다. 이 때문에 이전 커밋의 `traces/` 12건이 전부 `duplicate_event`로 덮여 있었고 `test_tools` 1건이 실패했다.
+- 이벤트 12건을 실제 Gemini로 다시 판단해 `traces/`와 `out/`을 재생성했다(승인 거절 `evt-011-reject.json` 포함).
+- `MAGAMJIGI_TODAY` 기준일 고정, 상태 모양·날짜 경계·digest 회귀 테스트 4개, `eval/` 홀드아웃 검증 세트 24건을 추가했다.
+- 설명서를 10쪽 PDF·HTML·Markdown으로 보강하고 실제 실행 화면(`docs/assets/`)을 넣었다. 공개 문서·데이터에서 이메일 등 연락처를 제거했다.

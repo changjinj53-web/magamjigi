@@ -6,14 +6,15 @@
   "source": "seoul.example",
   "gate": {
     "action": "silence",
-    "reason": "duplicate_event",
+    "reason": "deferred_to_briefing",
     "detail": {
-      "digest": "210dd351b4c9da0a"
+      "days_left": 19,
+      "hour": 23
     }
   },
   "decision": {
     "speak": false,
-    "reason_code": "duplicate_event",
+    "reason_code": "deferred_to_briefing",
     "headline": "",
     "body_markdown": "",
     "evidence_quotes": [],

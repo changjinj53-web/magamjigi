@@ -4,21 +4,97 @@
   "kind": "deadline_change",
   "at": "2026-12-11T15:00:00",
   "source": "shinan.go.kr",
+  "started_at": "2026-12-21T09:32:17",
   "gate": {
-    "action": "silence",
-    "reason": "duplicate_event",
-    "detail": {
-      "digest": "5282ebc8ca5148e4"
-    }
+    "action": "judge",
+    "reason": "needs_judgment"
   },
   "decision": {
     "speak": false,
-    "reason_code": "duplicate_event",
+    "reason_code": "no_change",
     "headline": "",
     "body_markdown": "",
     "evidence_quotes": [],
     "next_action": "none"
   },
-  "llm_called": false,
-  "steps": []
+  "evidence_check": {
+    "verified": [],
+    "failed": []
+  },
+  "approvals": [],
+  "steps": [
+    {
+      "role": "HumanMessage",
+      "content": "새 이벤트가 수집되었다. 판단해 달라.\n\nevent_id: evt-012\nentry_id: bonsai_name_1004\nkind: deadline_change\n수집 시각: 2026-12-11T15:00:00\n출처: shinan.go.kr\n수집 메모: 마감이 12-18에서 12-23으로 연장됨(원 공고 기준).\n\n원문과 프로필을 확인한 뒤 Decision으로 답하라."
+    },
+    {
+      "role": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_event",
+          "args": {
+            "event_id": "evt-012"
+          }
+        },
+        {
+          "name": "read_registry_entry",
+          "args": {
+            "entry_id": "bonsai_name_1004"
+          }
+        },
+        {
+          "name": "read_profile",
+          "args": {}
+        },
+        {
+          "name": "read_previous_notifications",
+          "args": {
+            "entry_id": "bonsai_name_1004"
+          }
+        }
+      ]
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{\n  \"id\": \"evt-012\",\n  \"at\": \"2026-12-11T15:00:00\",\n  \"kind\": \"deadline_change\",\n  \"entry_id\": \"bonsai_name_1004\",\n  \"title\": \"1004섬 분재정원 새 이름 공모\",\n  \"field\": \"deadline\",\n  \"value\": \"2026-12-23\",\n  \"previous\": \"2026-12-18\",\n  \"deadline\": \"2026-12-23\",\n  \"announcement\": \"bonsai_name_1004.md\",\n  \"source\": \"shinan.go.kr\",\n  \"memo\": \"마감이 12-18에서 12-23으로 연장됨(원 공고 기준).\"\n}",
+      "tool_name": "read_event"
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{\n  \"status\": \"pending\",\n  \"deadline\": \"2026-12-23\",\n  \"title\": \"1004섬 분재정원 새 이름 공모\"\n}",
+      "tool_name": "read_registry_entry"
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{\n  \"name\": \"정창진\",\n  \"birth\": \"1993-01-19\",\n  \"regions\": [\n    \"대한민국\"\n  ],\n  \"interest_keywords\": [\n    \"AI\",\n    \"해커톤\",\n    \"네이밍\",\n    \"슬로건\",\n    \"명칭\",\n    \"새 이름\",\n    \"아이디어\",\n    \"영상\",\n    \"음악\"\n  ],\n  \"exclude_if_announcement_contains\": [\n    \"카드 등록이 필요\",\n    \"결제 카드 등록\",\n    \"참가비 10만원\"\n  ],\n  \"alert_window_days\": 21,\n  \"urgent_days\": 3,\n  \"quiet_hours\": [\n    22,\n    23,\n    0,\n    1,\n    2,\n    3,\n    4,\n    5,\n    6\n  ],\n  \"max_actions_per_day\": 3,\n  \"preferences\": {\n    \"format\": \"체크리스트와 바로 보낼 수 있는 초안\",\n    \"language\": \"한국어\",\n    \"no_auto_submit\": true\n  }\n}",
+      "tool_name": "read_profile"
+    },
+    {
+      "role": "ToolMessage",
+      "content": "{}",
+      "tool_name": "read_previous_notifications"
+    },
+    {
+      "role": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_announcement_file",
+          "args": {
+            "name": "bonsai_name_1004.md"
+          }
+        }
+      ]
+    },
+    {
+      "role": "ToolMessage",
+      "content": "# 1004섬 분재정원 새 이름 공모 — 공고 원문(요약 보관본)\n\n주최 신안군 (동부정원관리사업소 관리팀)\n공모기간 2026-11-24 09:00 ~ 2026-12-23 18:00 / 결과 발표 2027년 2월 중\n응모 자격 전국민(만 18세 이상), 1인 1건, 참가비 무료\n\n## 공모 내용\n- 복합문화공간으로서 정체성과 비전을 담은 명칭(상징성 40, 창의성·전달성 각 30)\n- 명칭의 의미(제안 사유)를 기재하지 않으면 심사 제외\n\n## 신청 방법\n- 신안군 누리집 '고시·공고'에서 제안서 양식 다운로드 후 이메일(jinsb0319@korea.kr) 제출\n- 이메일 제목: 1004섬 분재정원 새 이름 공모-제안자 성명, 전화번호 기재 필수\n- 지정 양식 이외 서식은 심사 제외, 성명·주소·연락처 미기재 시 심사 제외\n\n## 시상\n- 최우수 1명 100만 원, 우수 1명 50만 원, 장려 2명 각 20만 원(1004섬신안 상품권)\n",
+      "tool_name": "read_announcement_file"
+    },
+    {
+      "role": "AIMessage",
+      "content": "{\n  \"speak\": false,\n  \"reason_code\": \"no_change\",\n  \"headline\": \"\",\n  \"body_markdown\": \"\",\n  \"evidence_quotes\": [],\n  \"next_action\": \"none\"\n}"
+    }
+  ]
 }

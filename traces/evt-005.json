@@ -6,14 +6,24 @@
   "source": "contest.example",
   "gate": {
     "action": "silence",
-    "reason": "duplicate_event",
+    "reason": "out_of_interest",
     "detail": {
-      "digest": "8c44e34db33ad92c"
+      "interest_keywords": [
+        "AI",
+        "해커톤",
+        "네이밍",
+        "슬로건",
+        "명칭",
+        "새 이름",
+        "아이디어",
+        "영상",
+        "음악"
+      ]
     }
   },
   "decision": {
     "speak": false,
-    "reason_code": "duplicate_event",
+    "reason_code": "out_of_interest",
     "headline": "",
     "body_markdown": "",
     "evidence_quotes": [],

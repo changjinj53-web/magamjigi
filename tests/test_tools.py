@@ -19,13 +19,18 @@ def test_tools_have_no_outbound_action():
 
 def test_request_approval_does_not_send(monkeypatch, tmp_path):
     """승인 요청 도구는 대기열에만 남기고 아무것도 보내지 않는다."""
-    tools = {t.name: t for t in build_tools({"id": "evt-test", "entry_id": "kotra_post_export"})}
-    before = len(state.load_state().get("pending_actions", []))
-    result = tools["request_approval"].invoke({"action": "이메일 발송", "detail": "테스트"})
-    after = state.load_state().get("pending_actions", [])
-    assert len(after) == before + 1
-    assert "승인" in result
-    assert after[-1]["action"] == "이메일 발송"
+    # 테스트가 저장소의 data/state.json 을 더럽히지 않도록 원본을 백업·복원한다
+    original = state.STATE.read_text(encoding="utf-8")
+    try:
+        tools = {t.name: t for t in build_tools({"id": "evt-test", "entry_id": "kotra_post_export"})}
+        before = len(state.load_state().get("pending_actions", []))
+        result = tools["request_approval"].invoke({"action": "이메일 발송", "detail": "테스트"})
+        after = state.load_state().get("pending_actions", [])
+        assert len(after) == before + 1
+        assert "승인" in result
+        assert after[-1]["action"] == "이메일 발송"
+    finally:
+        state.STATE.write_text(original, encoding="utf-8")
 
 
 def test_read_only_tools_exist():

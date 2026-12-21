@@ -6,14 +6,14 @@
   "source": "food.example",
   "gate": {
     "action": "silence",
-    "reason": "duplicate_event",
+    "reason": "held_by_user",
     "detail": {
-      "digest": "ba73b11c74c96dcf"
+      "note": "사용자가 2026-12-11에 보류로 내림"
     }
   },
   "decision": {
     "speak": false,
-    "reason_code": "duplicate_event",
+    "reason_code": "held_by_user",
     "headline": "",
     "body_markdown": "",
     "evidence_quotes": [],

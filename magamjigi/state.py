@@ -72,6 +72,13 @@ def event_digest(event: dict) -> str:
 
 
 def today() -> date:
+    """기준 날짜. 재현 실행에서는 MAGAMJIGI_TODAY(YYYY-MM-DD)로 고정한다."""
+    override = os.environ.get("MAGAMJIGI_TODAY", "").strip()
+    if override:
+        try:
+            return datetime.strptime(override[:10], "%Y-%m-%d").date()
+        except ValueError:
+            pass
     return date.today()
 
 

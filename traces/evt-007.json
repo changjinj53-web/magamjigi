@@ -6,14 +6,14 @@
   "source": "devpost.com",
   "gate": {
     "action": "silence",
-    "reason": "duplicate_event",
+    "reason": "already_handled",
     "detail": {
-      "digest": "c7a4480a43533827"
+      "status": "submitted"
     }
   },
   "decision": {
     "speak": false,
-    "reason_code": "duplicate_event",
+    "reason_code": "already_handled",
     "headline": "",
     "body_markdown": "",
     "evidence_quotes": [],

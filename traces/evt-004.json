@@ -6,14 +6,14 @@
   "source": "award.example",
   "gate": {
     "action": "silence",
-    "reason": "duplicate_event",
+    "reason": "excluded_by_profile_rule",
     "detail": {
-      "digest": "b1d3785bc75a2d04"
+      "matched": "카드 등록이 필요"
     }
   },
   "decision": {
     "speak": false,
-    "reason_code": "duplicate_event",
+    "reason_code": "excluded_by_profile_rule",
     "headline": "",
     "body_markdown": "",
     "evidence_quotes": [],
